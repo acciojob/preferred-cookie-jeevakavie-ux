@@ -23,9 +23,9 @@ const savedFontColor = getCookie("fontcolor");
 if (saveFontsize !== null) {
 	fontsize.value = savedFontsize;
 	
-	document.documentElement.style.setproperty(
+	document.documentElement.style.setProperty(
 		"--fontsize",
-		savedFondsize + "px"
+		savedFontsize + "px"
 	);
 }
 
