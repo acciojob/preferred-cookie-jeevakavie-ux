@@ -17,8 +17,8 @@ function getCookie(name) {
 	return null;
 }
 
-const saveFontsize = getCookie("fontsize");
-const saveFontColor = getCookie("fontcolor");
+const savedFontsize = getCookie("fontsize");
+const savedFontColor = getCookie("fontcolor");
 
 if (saveFontsize) {
 	fontsize.value = parseInt(savedFontsize);
@@ -41,22 +41,20 @@ if (savedFontColor) {
 form.addEventListener("submit", function (event) {
     event.preventDefault();
 
-    const size = fontSize.value;
-    const color = fontColor.value;
-
+   
     
-    document.cookie = `fontsize=${size}; path=/`;
-    document.cookie = `fontcolor=${color}; path=/`;
+    document.cookie = `fontsize=${fontsize.value}; path=/`;
+    document.cookie = `fontcolor=${fontcolor.value}; path=/`;
 
     
     document.documentElement.style.setProperty(
         "--fontsize",
-        size + "px"
+        fontsize.value + "px"
     );
 
 	document.documentElement.style.setproperty(
 		"--fontcolor",
-		color
+		fontcolor.value
 	);
 });
 	
