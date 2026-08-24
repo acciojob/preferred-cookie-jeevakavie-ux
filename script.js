@@ -20,16 +20,16 @@ function getCookie(name) {
 const savedFontsize = getCookie("fontsize");
 const savedFontColor = getCookie("fontcolor");
 
-if (saveFontsize !== null) {
+if (saveFontsize !== null && !isNaN(Number(savedFontsize))) {
 	fontsize.value = savedFontsize;
 	
 	document.documentElement.style.setProperty(
 		"--fontsize",
-		savedFontsize + "px"
+		Number(savedFontsize) + "px"
 	);
 }
 
-if (savedFontColor !== null) {
+if (savedFontColor !== null && /^#[0-9A-Fa-f]{6}$/.test(savedFontColor)) {
     fontColor.value = savedFontColor;
 	
     document.documentElement.style.setProperty(
@@ -43,20 +43,26 @@ if (savedFontColor !== null) {
 form.addEventListener("submit", function (event) {
     event.preventDefault();
 
-   
-    
-    document.cookie = `fontsize=${fontsize.value}; path=/`;
-    document.cookie = `fontcolor=${fontcolor.value}; path=/`;
+	const size = Number(fontsize.value);
+	const color = fontcolor.value;
 
-    
-    document.documentElement.style.setProperty(
-        "--fontsize",
-        fontsize.value + "px"
-    );
+	if (size >= 8 && size <= 72 && !isNaN(size)) {
+		document.cookie = "fontsize=" + size + "; path=/";
 
-	document.documentElement.style.setproperty(
-		"--fontcolor",
-		fontcolor.value
-	);
+		
+        document.documentElement.style.setProperty(
+           "--fontsize",
+           fontsize.value + "px"
+        );
+	}
+
+	if (/^#[0-9A-Fa-f]{6}$/.test(color)) {
+		document.cookie = "fontcolor=" + color + "; path=/";
+	
+	    document.documentElement.style.setproperty(
+		     "--fontcolor",
+		     fontcolor.value
+	    );
+     }
 });
 	
