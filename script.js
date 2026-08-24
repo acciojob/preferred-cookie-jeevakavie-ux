@@ -1,7 +1,7 @@
 //your JS code here. If required.
-const form = document.querySelector("form");
 const fontsize = document.getElementById("fontsize");
 const fontcolor = document.getElementById("fontcolor");
+const form = document.querySelector("form");
 
 function getCookie(name) {
 	const cookies = document.cookie.split(";");
@@ -20,16 +20,18 @@ function getCookie(name) {
 const savedFontsize = getCookie("fontsize");
 const savedFontColor = getCookie("fontcolor");
 
-if (saveFontsize) {
-	fontsize.value = parseInt(savedFontsize);
+if (saveFontsize !== null) {
+	fontsize.value = savedFontsize;
+	
 	document.documentElement.style.setproperty(
 		"--fontsize",
 		savedFondsize + "px"
 	);
 }
 
-if (savedFontColor) {
+if (savedFontColor !== null) {
     fontColor.value = savedFontColor;
+	
     document.documentElement.style.setProperty(
         "--fontcolor",
         savedFontColor
